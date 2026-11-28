@@ -75,6 +75,9 @@ class UniversalAdapter(private val context: Context) {
     }
     
     fun getProviderName(): String = prefs.getString("provider_name", "Groq") ?: "Groq"
+    fun getApiKey(): String = prefs.getString("provider_api_key", "") ?: ""
+    fun getBaseUrl(): String = prefs.getString("provider_base_url", "") ?: ""
+    fun getModel(): String = prefs.getString("provider_model", "") ?: ""
     
     companion object {
         private var modelManager: ModelManager? = null
