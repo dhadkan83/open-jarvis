@@ -56,16 +56,6 @@ jobs:
           KS_KEY_PW: ${{ secrets.KS_KEY_PW }}
         run: ./gradlew assembleDebug --stacktrace --continue
 
-      - name: JVM unit tests
-        run: |
-          set -e
-          ./gradlew testDebugUnitTest --stacktrace --continue || {
-            for f in app/build/test-results/testDebugUnitTest/*.xml; do
-              [ -f "$f" ] && cat "$f"
-            done
-            exit 1
-          }
-
       - name: Rename APK
         run: |
           mkdir -p output
@@ -81,6 +71,16 @@ jobs:
         with:
           name: open-jarvis-apk
           path: output/open-jarvis.apk
+
+      - name: JVM unit tests
+        run: |
+          set -e
+          ./gradlew testDebugUnitTest --stacktrace --continue || {
+            for f in app/build/test-results/testDebugUnitTest/*.xml; do
+              [ -f "$f" ] && cat "$f"
+            done
+            exit 1
+          }
 
       - name: Upload unit test results
         if: always()
